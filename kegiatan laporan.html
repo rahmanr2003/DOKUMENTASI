@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOKUMENTASI KEGIATAN | SUPPORT IT (Agustus - Oktober 2025)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================= */
+        /* TEMA REVISI: IT-MODERN DARK MODE (CYBER) */
+        /* ========================================= */
+        :root {
+            /* Warna Dasar Dark Mode */
+            --color-background-dark: #0D1B2A; /* Super Dark Navy */
+            --color-card-dark: #1A3047; /* Slightly Lighter Dark Card */
+            
+            /* Warna Akses Neon/Digital */
+            --color-navy-primary: #34495e; /* Navy Dasar */
+            --color-neon-green: #39FF14; /* HIJAU NEON (Aksen Alam Digital) */
+            --color-cyan-digital: #00FFFF; /* CYAN (Aksen IT) */
+            --color-magenta-digital: #FF00FF; /* MAGENTA (Aksen IT) */
+            
+            --color-text-light: #F0F0F0; /* Teks terang */
+            --color-text-accent: #F0F0F0; /* Teks sekunder (dibuat putih bersih) */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background-dark); 
+            min-height: 100vh;
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER DIGITAL FUTURISTIK --- */
+        .hero-header {
+            background-color: var(--color-card-dark);
+            height: 50vh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            color: white;
+            overflow: hidden;
+            border-bottom: 5px solid var(--color-neon-green);
+        }
+
+        /* Efek Pola Digital (Grid) */
+        .hero-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(0deg, transparent 95%, var(--color-cyan-digital) 100%),
+                              linear-gradient(90deg, transparent 95%, var(--color-magenta-digital) 100%);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .header-content {
+            z-index: 2;
+            padding: 20px;
+            font-family: 'Orbitron', sans-serif; 
+        }
+        
+        .company-name {
+            font-size: 1.1em; 
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--color-neon-green);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px var(--color-neon-green);
+        }
+
+        .hero-header h1 {
+            font-size: 3.5em; 
+            margin: 10px 0 10px 0;
+            font-weight: 700;
+            color: var(--color-cyan-digital);
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-header p {
+            font-size: 1.2em;
+            margin: 0;
+            font-weight: 400; 
+            color: var(--color-text-light); 
+            padding-top: 5px;
+            display: inline-block;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .hero-header { height: 35vh; }
+            .hero-header h1 { font-size: 2.2em; letter-spacing: 3px; }
+            .hero-header p { font-size: 1em; }
+        }
+
+        /* ============================= */
+        /* --- STYLES TIMELINE UTAMA --- */
+        /* ============================= */
+
+        .timeline-container {
+            width: 90%;
+            max-width: 1100px; 
+            margin: 50px auto;
+            position: relative;
+            padding-left: 0;
+        }
+
+        /* TIMELINE LINE - NEON */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px; 
+            background-color: var(--color-neon-green); 
+            top: 0;
+            bottom: 0;
+            /* Perbaikan: Atur left ke 18px untuk mobile dan 50% untuk desktop */
+            left: 18px; 
+            margin-left: -2px;
+            box-shadow: 0 0 10px var(--color-neon-green);
+        }
+
+        /* TIMELINE ITEM (Card Style) - MOBILE FIRST */
+        .activity-section {
+            padding: 0; 
+            background-color: var(--color-card-dark);
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3), 0 0 5px var(--color-navy-primary);
+            transition: all 0.4s ease;
+            overflow: hidden; 
+            border: 1px solid var(--color-navy-primary);
+            margin-bottom: 40px; /* Jarak antar item di mobile */
+            /* Perbaikan untuk mobile: Geser card ke kanan agar tidak menutupi garis */
+            margin-left: 50px; 
+        }
+
+        /* Titik neon di garis tengah untuk mobile (gantikan fungsi date-wrapper) */
+        .activity-section::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--color-cyan-digital); 
+            border: 3px solid var(--color-neon-green);
+            border-radius: 50%;
+            left: 18px;
+            transform: translateX(-50%);
+            z-index: 10;
+            top: 0;
+            box-shadow: 0 0 10px var(--color-cyan-digital);
+        }
+        
+        /* TAMPILAN TANGGAL MOBILE */
+        .date-clear-wrapper {
+            background-color: var(--color-magenta-digital); 
+            color: var(--color-text-light);
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 1em;
+            display: block;
+            text-align: left;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0; /* Hilangkan margin-bottom karena sudah ada di .activity-section */
+        }
+
+        /* Sembunyikan date-wrapper di mobile */
+        .activity-section .date-wrapper {
+            display: none;
+        }
+        
+        /* ============================= */
+        /* --- DESKTOP STYLES (TIMELINE) --- */
+        /* ============================= */
+        @media screen and (min-width: 768px) {
+             /* Atur garis tengah ke 50% */
+            .timeline-container::after { 
+                left: 50%; 
+            }
+             /* Hilangkan titik di mobile */
+            .activity-section::before {
+                display: none;
+            }
+             /* Kembalikan margin ke normal */
+            .activity-section {
+                width: 45%;
+                position: relative;
+                margin-bottom: 70px; 
+                margin-left: 0; /* Kembalikan margin-left */
+            }
+             /* Item Ganjil (Kiri) */
+            .activity-section:nth-child(odd) {
+                left: 0;
+                padding-right: 50px; 
+                transform: translateX(-10px); 
+            }
+            /* Item Genap (Kanan) */
+            .activity-section:nth-child(even) {
+                left: 50%;
+                padding-left: 50px; 
+                transform: translateX(10px); 
+            }
+
+            /* Sembunyikan date-clear-wrapper di desktop */
+            .date-clear-wrapper {
+                 display: none;
+             }
+
+            /* TAMPILAN TANGGAL DESKTOP BARU */
+            .activity-section {
+                padding-top: 15px; /* Beri ruang di atas untuk date-wrapper */
+            }
+            /* Tampilkan date-wrapper di desktop */
+             .activity-section .date-wrapper {
+                 display: inline-block;
+                 /* Menggunakan elemen date-wrapper baru yang dibulatkan di garis tengah */
+                 background-color: var(--color-neon-green); 
+                 color: var(--color-background-dark);
+                 padding: 5px 15px;
+                 border-radius: 50px;
+                 font-weight: 700;
+                 font-size: 0.9em;
+                 box-shadow: 0 0 8px var(--color-neon-green);
+                 position: absolute;
+                 top: 0;
+                 transform: translateY(-50%);
+                 z-index: 15;
+            }
+
+            /* Posisi date-wrapper di sisi kiri (Item Ganjil) */
+            .activity-section:nth-child(odd) .date-wrapper {
+                 /* Perbaikan: Atur posisi agar di tengah-kanan card */
+                 left: auto;
+                 right: -130px; 
+                 transform: translateY(-50%);
+            }
+             /* Posisi date-wrapper di sisi kanan (Item Genap) */
+            .activity-section:nth-child(even) .date-wrapper {
+                 /* Perbaikan: Atur posisi agar di tengah-kiri card */
+                 left: -130px; 
+                 right: auto;
+                 transform: translateY(-50%);
+            }
+
+            /* Titik lingkaran di garis tengah untuk item ganjil */
+            .activity-section:nth-child(odd) .date-wrapper::after {
+                 content: '';
+                 position: absolute;
+                 width: 14px;
+                 height: 14px;
+                 background: var(--color-cyan-digital); 
+                 border: 3px solid var(--color-neon-green);
+                 border-radius: 50%;
+                 top: 50%;
+                 transform: translateY(-50%);
+                 z-index: -1;
+                 box-shadow: 0 0 10px var(--color-cyan-digital);
+                 /* Perbaikan: Posisi di garis tengah */
+                 right: -52px; /* Disesuaikan untuk menempel di garis tengah */
+            }
+            /* Titik lingkaran di garis tengah untuk item genap */
+            .activity-section:nth-child(even) .date-wrapper::after {
+                 content: '';
+                 position: absolute;
+                 width: 14px;
+                 height: 14px;
+                 background: var(--color-cyan-digital); 
+                 border: 3px solid var(--color-neon-green);
+                 border-radius: 50%;
+                 top: 50%;
+                 transform: translateY(-50%);
+                 z-index: -1;
+                 box-shadow: 0 0 10px var(--color-cyan-digital);
+                 /* Perbaikan: Posisi di garis tengah */
+                 left: -52px; /* Disesuaikan untuk menempel di garis tengah */
+            }
+        } 
+        /* END DESKTOP TIMELINE STYLES */
+
+        .activity-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 5px var(--color-cyan-digital), 0 0 15px var(--color-cyan-digital), 0 0 30px rgba(0, 255, 255, 0.2); 
+            border: 1px solid var(--color-cyan-digital);
+        }
+
+        /* CONTENT STYLES (Menggunakan NEON GREEN) */
+        .activity-section h2 {
+            color: var(--color-neon-green); /* <--- PERUBAHAN DI SINI (Hijau Terang) */
+            font-size: 1.3em;
+            padding: 15px 20px 10px 20px;
+            margin: 0;
+            border-bottom: 1px solid var(--color-navy-primary);
+            text-shadow: 0 0 5px rgba(57, 255, 20, 0.6); /* Efek neon shadow tambahan */
+        }
+        .activity-content-wrapper, .activity-clear-content-wrapper {
+             padding: 15px 20px 20px 20px;
+             color: var(--color-text-light); /* PUTIH BERSIH */
+        }
+        .activity-section ul, .activity-section ol {
+            padding-left: 40px;
+            margin: 10px 0 15px 0;
+            padding-right: 20px;
+            color: var(--color-text-light); /* PUTIH BERSIH */
+        }  
+        .activity-section p {
+            padding: 0;
+            margin: 10px 0;
+            color: var(--color-text-light); /* PUTIH BERSIH */
+        }
+        /* IMAGE GALLERY (Layout Modern) */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 15px;
+            padding: 15px 0 0 0;
+            border-top: 1px dashed var(--color-navy-primary);
+            margin-top: 15px;
+        }
+        .image-gallery img {
+            width: 100%;
+            height: auto; 
+            max-height: 250px; 
+            border-radius: 4px;
+            object-fit: cover; /* Ganti dari 'contain' ke 'cover' agar gambar terlihat lebih penuh di card, meskipun sedikit terpotong. Sesuaikan jika ingin 'contain' */
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--color-navy-primary);
+        }
+        .image-gallery img:hover {
+            transform: scale(1.05); 
+            opacity: 0.9;
+            box-shadow: 0 0 10px var(--color-cyan-digital);
+        }
+    </style>
+</head>
+<body> 
+<div class="hero-header">
+    <div class="header-content">
+        <p class="company-name">PT Kollega Group Indonesia</p>
+        <h1>DOKUMENTASI KEGIATAN</h1>
+        <p>SUPPORT IT | AGUSTUS - OKTOBER 2025</p>
+    </div>
+</div>
+<div class="timeline-container">
+    
+    <div class="activity-section">
+        <div class="align-items center">selasa 26-08-2025</div>
+        <div class="date-wrapper">selasa 26-08-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Bertemu Pak Candra di Gulapadi dan Diberikan Arahan Tugas</h2>
+            <p>Mendapatkan arahan tugas dalam mengerjakan ESB.</p>
+            <div class="image-gallery">
+                <img src="1.png" alt="Dokumentasi pertemuan dengan Pak Candra">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">rabu 27-08-2025</div>
+        <div class="date-wrapper">rabu 27-08-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Mempelajari ESB</h2>
+            <div class="image-gallery">
+                <img src="2.png" alt="Dokumentasi mempelajari ESB">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">kamis 28-08-2025</div>
+        <div class="date-wrapper">kamis 28-08-2025</div>
+        <div class="activity-content-wrapper">
+          <h2>Koordinasi Migrasi ERP</h2>
+            <ul>
+                <li>Meet dengan Careline ESB terkait template migrasi ERP.</li>
+                <li>Diberikan arahan oleh Pak Fathin dan membahas ERP.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="3.png" alt="Dokumentasi Meet Careline ESB dan Pembahasan ERP">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">jumat 29-08-2025</div>
+        <div class="date-wrapper">jumat 29-08-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Mengecek dan Mendata Perbedaan Harga</h2>
+            <p>Mengecek perbedaan harga di ESB dengan update HPP Gulapadi.</p>
+            <div class="image-gallery">
+                <img src="4.png" alt="Dokumentasi pengecekan harga ESB vs HPP Gulapadi">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">senin 01-09-2025</div>
+        <div class="date-wrapper">senin 01-09-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Mempelajari Food Cost dan Migrasi ERP</h2>
+            <ul>
+                <li>Mempelajari Food cost WIP dan juga Food Cost Menu.</li>
+                <li>Mempelajari template migrasi ERP dan mengisinya.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="5.png" alt="Dokumentasi Food Cost WIP dan Menu">
+                <img src="6.png" alt="Dokumentasi mempelajari dan mengisi template migrasi ERP">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">selasa 02-09-2025</div>
+        <div class="date-wrapper">selasa 02-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Melanjutkan dan Mempelajari Template Migrasi</h2>
+            <p>Melanjutkan dan mempelajari template migrasi dengan Pak Fathin dan mengisinya.</p>
+            <div class="image-gallery">
+                <img src="7.png" alt="Dokumentasi melanjutkan template migrasi ERP">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">rabu 03-09-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Gramasi dan Cek Data</h2>
+            <ol>
+                <li>Menghitung data gramasi dan porsi dari data yang masih kosong.</li>
+                <li>Melakukan meet dengan Careline ESB terkait cek data yang tidak sesuai.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="8.png" alt="Dokumentasi menghitung gramasi dan meet Careline ESB">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">jumat 05-09-2025</div>
+        <div class="date-wrapper">jumat 05-09-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Mengecek Data Memberlist</h2>
+            <p>Mengecek data memberlist di Loop karena data tersebut dibutuhkan untuk kegiatan selanjutnya.</p>
+            <div class="image-gallery">
+                <img src="9.png" alt="Dokumentasi pengecekan data memberlist di Loop">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">sabtu 06-09-2025</div>
+        <div class="date-wrapper">sabtu 06-09-2025</div>
+        <div class="activity-content-wrapper">
+              <h2>Pengecekan Data Gramasi</h2>
+            <p>Mengecek data gramasi dengan rumus perhitungan per porsi guna menyamakan data HPP total dan harga per pcs/porsi.</p>
+            <div class="image-gallery">
+                <img src="10.png" alt="Dokumentasi pengecekan data gramasi dengan rumus">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">minggu 07-09-2025</div>
+        <div class="date-wrapper">minggu 07-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>CCTV dan Promo Bundling</h2>
+            <ol>
+                <li>Membersihkan **CCTV di bagian kitchen** dan melakukan **unbind** agar bisa terkoneksi kembali.</li>
+                <li>Menambahkan **Promo Bundling Sarapan** di Gulapadi Tasik.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="11.png" alt="Dokumentasi pembersihan CCTV dan penambahan promo bundling">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">senin 08-09-2025</div>
+        <div class="date-wrapper">senin 08-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Edit Promo POS</h2>
+            <p>Pengecekan promo dan edit karena **promo sarapan free item Serabi** tidak muncul di POS.</p>
+            <div class="image-gallery">
+                <img src="12.png" alt="Dokumentasi pengecekan dan edit promo POS">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">rabu 10-09-2025</div>
+        <div class="date-wrapper">rabu 10-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Instalasi dan Pengadaan Jaringan</h2>
+            <ol>
+                <li>Mencari dan menanyakan **harga router**.</li>
+                <li>Instalasi **colokan terminal** dan membeli **klem** untuk merapikan kabel.</li>
+                <li>Instalasi **kabel LAN** bersama vendor untuk printer baru, kitchen, gorengan, dan kasir.</li>
+                <li>Membeli **terminal T** untuk switch/penghubung kabel LAN.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="13.png" alt="Mencari harga router">
+                <img src="13.1.png" alt="Instalasi colokan terminal dan pembelian klem kabel">
+                <img src="13.2.png" alt="Instalasi kabel LAN dan terminal T">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">kamis 11-09-2025</div>
+        <div class="date-wrapper">kamis 11-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Setup Perangkat Baru dan POS</h2>
+            <ol>
+                <li>**Setting PC baru** untuk server dan printer baru oleh pihak ESB.</li>
+                <li>Update aplikasi POSLITE di kasir tab menjadi **POSVIEWER**.</li>
+                <li>**Setting promo outlet** Gulapadi Tasik.</li>
+                <li>Pemasangan **router di lantai 1 office**.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="14.png" alt="Setting PC server dan printer, update aplikasi POS">
+                <img src="14.1.png" alt="Pemasangan router di office lantai 1">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">jumat 12-09-2025</div>
+        <div class="date-wrapper">jumat 12-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Perbaikan Koneksi dan Pemasangan CCTV</h2>
+            <ol>
+                <li>Mengatasi **los koneksi tab kasir** dan melakukan *refresh* printer baru karena kondisi cetak terpotong.</li>
+                <li>**Pemasangan CCTV** di bagian kitchen setelah menambahkan jaringan LAN.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="15.png" alt="Mengatasi los koneksi kasir dan pemasangan CCTV kitchen">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">sabtu 13-09-2025</div>
+        <div class="date-wrapper">sabtu 13-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Pengecekan loskoneksi</h2>
+            <ol>
+                <li>pengecekan masalah los koneksi tab kasir dengan pc server kasir dan memasukan alamat pc server supaya bisa terkoneksi kembali</li>
+                <li>Edit Nama menu di Collega.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="16.png" alt="Mengatasi los koneksi kasir dan pemasangan CCTV kitchen">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">senin 15-09-2025</div>
+        <div class="date-wrapper">senin 15-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Menu Baru dan Migrasi Data</h2>
+            <ol>
+                <li>Memasukkan **Menu Baru Roti** di Gulapadi dan Colega.</li>
+                <li>Mengisi **template migrasi**.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="17.png" alt="Dokumentasi memasukkan menu baru dan mengisi template migrasi">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">selasa 16-09-2025</div>
+        <div class="date-wrapper">selasa 16-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Jaringan dan Revisi Menu Roti</h2>
+            <ol>
+                <li>Pembelian **konverter LAN To Type C** untuk mengatasi tab sering hilang koneksi.</li>
+                <li>Pengecekan **jaringan LAN** (kendala *end day*).</li>
+                <li>Revisi harga **menu roti** di ESB.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="18.png" alt="Dokumentasi pembelian konverter, pengecekan jaringan, dan revisi harga menu">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">rabu 17-09-2025</div>
+        <div class="date-wrapper">rabu 17-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Pengisian Template Migrasi (WFH)</h2>
+            <p>Mengisi **template migrasi ERP** (*Work From Home*) karena sakit.</p>
+            <div class="image-gallery">
+                <img src="19.png" alt="Dokumentasi WFH mengisi template migrasi ERP">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">kamis 18-09-2025</div>
+        <div class="date-wrapper">kamis 18-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Koordinasi Struk Waste</h2>
+            <p>Koordinasi dengan kasir mengenai **struk/bill waste** supaya ada di pembayaran *transfer bank* (TF Bank).</p>
+            <div class="image-gallery">
+                <img src="20.png" alt="Dokumentasi koordinasi struk waste dan opsi pembayaran">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">jumat 19-09-2025</div>
+        <div class="date-wrapper">jumat 19-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Penanganan Konektor Printer</h2>
+            <p>Laporan dari karyawan: **printer gorengan sering telat** karena **konektor RJ45 longgar**. Solusi sementara: memasukkan ulang dan mengganjalnya.</p>
+            <div class="image-gallery">
+                <img src="21.png" alt="Dokumentasi perbaikan konektor RJ45 printer gorengan">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">sabtu 20-09-2025</div>
+        <div class="date-wrapper">sabtu 20-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Perbaikan Koneksi Tab Kasir</h2>
+            <p>Laporan dari karyawan: **tab kasir los koneksi lagi** dan mengatasinya kembali.</p>
+            <div class="image-gallery">
+                <img src="22.png" alt="Dokumentasi perbaikan koneksi tab kasir">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">minggu 21-09-2025</div>
+        <div class="date-wrapper">minggu 21-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Koordinasi Solusi Koneksi</h2>
+            <p>Koordinasi *online* dengan **Pak Candra** terkait solusi supaya tab kasir tidak *los* koneksi terus.</p>
+            <div class="image-gallery">
+                <img src="23.png" alt="Dokumentasi koordinasi online dengan Pak Candra">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">senin 22-09-2025</div>
+        <div class="date-wrapper">senin 22-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Instalasi Permanen dan Perbaikan</h2>
+            <ol>
+                <li>Mengatasi kendala **tab kasir los koneksi lagi**.</li>
+                <li>Memperbaiki **Konektor/RJ45 di printer gorengan**.</li>
+                <li>**Pemasangan/instalasi Kabel LAN beserta konverter LAN to Type C** untuk Tab.</li>
+                <li>Koordinasi dengan kasir atas *setting* baru.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="24.png" alt="Perbaikan koneksi tab kasir dan konektor printer gorengan">
+                <img src="24.1.png" alt="Instalasi kabel LAN dan koordinasi dengan kasir">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">selasa 23-09-2025</div>
+        <div class="date-wrapper">selasa 23-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Penambahan Paket akhir bulan</h2>
+            <ol>
+                <li>Menambahkan **menu paket hemat akhir bulan** di ESB dan cek di POS kasir.</li>
+                <li>Revisi data di **template migrasi**.</li>
+                <li>Mengecek **WiFi Gulapadi** dan melakukan *restart*.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="25.png" alt="Dokumentasi penambahan menu baru dan pengecekan WiFi">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">rabu 24-09-2025</div>
+        <div class="date-wrapper">rabu 24-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Penanganan Jaringan dan Pelatihan</h2>
+            <ol>
+                <li>Mencari kendala **WiFi Gulapadi** (harus *forget*).</li>
+                <li>Cek operasional **tab kasir**sudah tidak ada kendala lagi.</li>
+                <li>Isi tinta printer.</li>
+                <li>Memasang **jaringan LAN di lantai 1 *office***.</li>
+                <li>Melakukan koordinasi/*re-training* dengan pihak ESB.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="26.png" alt="Dokumentasi perbaikan WiFi, pemasangan LAN, dan koordinasi ESB">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">kamis 25-09-2025</div>
+        <div class="date-wrapper">kamis 25-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Setting Jaringan Office & GPS</h2>
+            <ol>
+                <li>Melakukan **settingan baru WiFi L1 Office** (sudah pakai kabel LAN).</li>
+                <li>Mencari barang **konektor LAN 1 to 2(sifree)**.</li>
+                <li>Penambahan **titik lokasi di Google** untuk kantor KRV.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="27.png" alt="Dokumentasi setting WiFi, pencarian konektor, dan penambahan lokasi Google Maps">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">jumat 26-09-2025</div>
+        <div class="date-wrapper">jumat 26-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Instalasi & Payment Mandiri</h2>
+            <ol>
+                <li>Memperbaiki **CCTV** (sering mati, penuh minyak) sebelum pemasangan.</li>
+                <li>Pembelian barang untuk keperluan CCTV (**kabel LAN 15m, sifree, terminal.climb,ripet**).</li>
+                <li>Penambahan **payment Kredit Mandiri di ESB** beserta promonya.</li>
+                <li>Pemasangan **CCTV** beserta jaringan kabel LAN.</li>
+                <li>Cek **payment Kredit Mandiri di POS Collega**.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="28.png" alt="Perbaikan CCTV dan pembelian perlengkapan instalasi">
+                <img src="28.1.png" alt="Penambahan payment Kredit Mandiri dan pemasangan CCTV">
+                <img src="28.2.png" alt="Cek payment Kredit Mandiri di POS Collega">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">sabtu 27-09-2025</div>
+        <div class="date-wrapper">sabtu 27-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Setting Ulang Payment Mandiri</h2>
+            <p>Setting ulang dan **koordinasi dengan karyawan kasir Collega** mengenai kredit mandiri, dan sudah muncul.</p>
+            <div class="image-gallery">
+                <img src="29.png" alt="Koordinasi dan setting ulang payment Kredit Mandiri">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">minggu 28-09-2025</div>
+        <div class="date-wrapper">minggu 28-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Penanganan Kendala Weekend</h2>
+            <ol>
+                <li>Laporan dari Pak Candra: tab tidak bisa membuka POS, ternyata **koneksi kedua WiFi di PC server belum terhubung**.</li>
+                <li>Edit **diskon pada maksimal diskon di Collega**.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="30.png" alt="Penanganan koneksi tab POS dan edit diskon di Collega">
+            </div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="align-items center">senin 29-09-2025</div>
+        <div class="date-wrapper">senin 29-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>Kordinasi Online</h2>
+            <ol>
+                <li>Kordinasi dengan karyawan kasir yang belum tahu settingan pc server dengan tab kasir.</li>
+                <li>Input Promo 4 pcs roti toko donat gulapadi.</li>
+                <li>Input promo paket roti+minuman, toko donat banjar,toko donat singaparna.</li>
+                <li>Kordinasi online mengenai promo apakah sudah muncul di pos dengan pak dimas dan bu intan.</li>
+            </ol>
+            <div class="image-gallery">
+                <img src="31.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (29-09-2025)">
+                <img src="31.1.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (29-09-2025)">
+            </div>
+        </div>
+    </div>
+    
+
+
+    <div class="activity-section">
+        <div class="align-items center">selasa 30-09-2025</div>
+        <div class="date-wrapper">selasa 30-09-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>ALL</h2>
+            <p>1.input memo ketentuan redeem member untuk gulapadi tasik dan collega</p>
+            <p>2. input memo promo film rangga dan cinta gulapadi garut dan collega</p>
+            <p>3. inport data member gulapadi tasik pengecekan data</p>
+            <p>4. pemasangan cctv KRV</p>
+            <p>5. input memo selera rakyat roti, untuk tdg banjar, tdg singaparna</p>
+            <div class="image-gallery">
+                <img src="tgl30.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (30-09-2025)">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">rabu 01-10-2025</div>
+        <div class="date-wrapper">rabu 01-10-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>EDIT</h2>
+            <p>1. Migrasi data member collega ke esb loop</p>
+            <p>2. pembuatan QR untuk redeem point/daftar member untuk collega</p>
+            <p>3. pengecekan data harga-harga untuk memo terbaru.</p>
+            <div class="image-gallery">
+                <img src="tgl1.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (01-10-2025)">
+            </div>
+        </div>
+    </div>
+    
+    <div class="activity-section">
+        <div class="align-items center">kamis 02-10-2025</div>
+        <div class="date-wrapper">rabu 01-10-2025</div>
+        <div class="activity-content-wrapper">
+            <h2>COLLEGA&GULAPADITASIK</h2>
+            <p>1. EDIT FORMAT MEMBER COLLEGA AGAR BISA DI IMPORT MEMBERT LIST.</p>
+            <p>2. EDIT STRUK BILL UNTUK MEMBER BELANJA MINIMAL 100k dapat point tinggal scan qr di stuk bill untuk redeem point </p>
+            <div class="image-gallery">
+                 <img src="tgl2.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (01-10-2025)">
+                  <img src="tgl2.1.png" alt="Dokumentasi mempelajari Food Cost WIP dan Menu (01-10-2025)">
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
